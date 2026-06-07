@@ -1,176 +1,203 @@
-:root{
-    --bg:#0d0e11; /*Fondo general*/
-    --card-bg:#16181d;/*Fondo de tarjetas y contenedores*/
-    --input-bg:#1f232b;/*fondo de inputs y textareas*/
-    --text-main:#f0f3f6;/*texto principal*/
-    --text-muted:#8b949e;/*texto secundario*/
-    --accent:#00ff66;/*verde de la terminal*/
-    --border:#30363d;/*bordes*/
-    --terminal-bg:#000000;/*Fondo de la terminal*/
+:root {
+    --bg: #0b0c10;
+    --bg-gradient: radial-gradient(circle at top right, #1f2833, #0b0c10);
+    --card-bg: rgba(31, 40, 51, 0.45);
+    --input-bg: #151a22;
+    --text-main: #c5c6c7;
+    --text-white: #ffffff;
+    --accent: #66fcf1; /* Azul cian neón eléctrico */
+    --accent-green: #45f3ff;
+    --border: rgba(102, 252, 241, 0.15);
+    --border-hover: rgba(102, 252, 241, 0.5);
+    --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
 }
 
-*{
-box-sizing: border-box;
-margin: 0;
-padding: 0;
-}
-body{
-background-color: var(--bg);
-color: var(--text-main);
-font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-line-height: 1.6;
-padding: 40px 20px;
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: var(--bg);
+    background-image: var(--bg-gradient);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+    padding: 50px 20px;
 }
 
-.container{
-    max-width: 1000px;
-    margin: 0 auto;
-}
+.container { max-width: 950px; margin: 0 auto; }
 
-.main-header{
+/* Header futurista */
+.main-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 20px;
-    margin-bottom: 35px;
-}
-
-.main-header h1{
-    font-size: 1.8rem;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-}
-
-.main-header p{
-    color: var(--text-muted);
-    font-size: 0.95rem;
-    margin-top: 4px;
-}
-/* BOTONES */
-
-.btn-primary{
-    background-color: var(--accent);
-    color: #000000 !important;
-    font-weight: 600;
-    padding: 10px 20px;
-    border-radius:6px;
-    border: none;
-    cursor: pointer;
-    text-decoration: none;
-    font-size: 0.9rem;
-    transition: background-color 0.2s ease, transform 0.1s ease;
-}
-
-.btn-primary:hover{
-    background-color: #00dd55;
-    transform: translateY(-1px);
-}
-
-.btn-primary:active{
-    background-color: #00bb44;
-    transform: translateY(0);
-}
-
-.btn-secondary{
-    color: var(--text-muted);
-    text-decoration: none;
-    font-size: 0.9rem;
-    transition: color 0.2s ease;
-    
-}
-.btn-secondarty:hover{
-    color: var(--accent);
-}
-
-/* formularios*/
-.script-form{
-    background-color: var(--card-bg);
+    background: var(--card-bg);
+    backdrop-filter: blur(8px);
     border: 1px solid var(--border);
+    padding: 25px 30px;
+    border-radius: 16px;
+    margin-bottom: 40px;
+    box-shadow: var(--shadow);
+}
+
+.main-header h1 {
+    color: var(--text-white);
+    font-size: 2rem;
+    letter-spacing: -1px;
+}
+
+.main-header p { color: var(--accent); font-size: 0.9rem; font-family: monospace; }
+
+/* Botón Neón */
+.btn-primary {
+    background: transparent;
+    color: var(--accent) !important;
+    border: 1px solid var(--accent);
+    padding: 12px 24px;
     border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    font-family: monospace;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(102, 252, 241, 0.1);
+}
+
+.btn-primary:hover {
+    background: var(--accent);
+    color: #0b0c10 !important;
+    box-shadow: 0 0 20px rgba(102, 252, 241, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Tarjetas de Scripts de alto nivel */
+.script-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
     padding: 30px;
-}
-.form-group{
-    margin-bottom: 22px;
-}
-
-.form-group label{
-    display: block;
-    color: var(--text-muted);
-    font-weight: 600;
-    font-size: 0.9rem;
-    margin-bottom: 8px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
+    transition: border 0.3s ease, transform 0.3s ease;
 }
 
-.form-group input[type="text"],
-.form-group textarea{
+.script-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-3px);
+}
+
+.badge {
+    background: rgba(102, 252, 241, 0.1);
+    color: var(--accent);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-family: monospace;
+    border: 1px solid var(--border);
+}
+
+.script-card h2 { color: var(--text-white); margin: 10px 0; font-size: 1.5rem; }
+
+/* Caja de Terminal Avanzada */
+.terminal-box {
+    background: #05070a;
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    position: relative;
+}
+
+.terminal-box pre code {
+    font-family: 'Fira Code', 'SF Mono', Monaco, monospace;
+    color: #45f3ff;
+    font-size: 0.95rem;
+}
+
+/* Botón flotante de copiar dentro de la terminal */
+.btn-copy {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-main);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-family: monospace;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-copy:hover { background: rgba(255,255,255,0.15); color: var(--text-white); }
+
+/* Formulario */
+.script-form { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 40px; box-shadow: var(--shadow); }
+.form-group { margin-bottom: 25px; }
+.form-group label { color: var(--text-white); font-family: monospace; margin-bottom: 10px; display: block; }
+input, textarea, select {
+    width: 100%; padding: 14px; background: var(--input-bg); border: 1px solid var(--border);
+    color: var(--text-white); border-radius: 8px; font-size: 1rem;
+}
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 10px rgba(102, 252, 241, 0.2); }
+
+.btn-secondary {
+    background: transparent;
+    color: var(--accent) !important;
+    border: 1px solid var(--accent); /* Borde neón completo */
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    font-family: monospace;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(102, 252, 241, 0.1);
+}
+
+.btn-secondary:hover {
+    background: var(--accent);       /* Se rellena por completo igual que el otro */
+    color: #0b0c10 !important;       /* El texto cambia a negro para contrastar */
+    box-shadow: 0 0 20px rgba(102, 252, 241, 0.4); /* Brillo neón idéntico */
+    transform: translateY(-2px);
+}
+select {
     width: 100%;
-    padding: 10px;
+    padding: 14px;
     background-color: var(--input-bg);
     border: 1px solid var(--border);
-    color: var(--text-main);
-    padding: 12px;
-    border-radius: 6px;
-    font-size: 0.95rem;
-    font-family: inherit;
-    transition: border-color 0.2s ease;
-}
-.form-group select{
-    width:50%;
-    height: 25px;
-    background-color: rgb(255, 255, 255);
-    font-size: 0.95rem;
-    color: black;
+    color: var(--text-white);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: monospace; /* Tipografía estilo terminal */
+    
+    /* Esto es CLAVE: elimina el estilo feo por defecto de Mac/Safari/Chrome */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    
+    /* Añadimos nuestra propia flecha minimalista usando SVG integrado */
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2366fcf1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 16px;
+    padding-right: 40px; /* Espacio para que el texto no pise la flecha */
+    
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
 
-.form-group input:focus,
-.form-group textarea:focus,
-.form-group select:focus{
+/* Efecto de enfoque cuando haces clic en él */
+select:focus {
     outline: none;
     border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(102, 252, 241, 0.2);
 }
 
-/* area espesifica para escribir el codigo */
-
-.code-area{
-    font-family: 'fira code', 'SF Mono', Monaco, Consolas, monospace !important;
-    height: 220px;
-    resize: vertical;
-    background-color: #0a0c10 !important;
-    border-left: 3px soild var(--accent) !important;
-}
-
-button{
-    background-color: var(--accent);
-    color: #000000 !important;
-    padding:12px 20px;
-    border: none;
-    border-radius: 4px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-button:hover{
-    opacity: 0.8;
-    transform: scale(1.02);
-}
-.btn-secondary{
-    color: var(--text);
-    text-decoration: none;
-    font-size: 0.9rem;
-}
-/* estilos para las cards en el index */
-.script-card{
-    background-color: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 20px;
-}
-.terminal-box{
-    background:black;
-    padding:15px;
-    border-radius:5px;
-    overflow-x:auto;
-    color:#00ff41;
+/* Estilo para las opciones desplegadas (dentro del menú) */
+select option {
+    background-color: #151a22; /* Fondo oscuro coincidente */
+    color: var(--text-white);
+    padding: 10px;
 }

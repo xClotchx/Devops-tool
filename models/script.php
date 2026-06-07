@@ -24,26 +24,28 @@ public function readAll(){
     $stmt->execute();
     return $stmt;
 }
-public function create(){
-    $query = "INSERT INTO " . $this->table_name . "
-    SET title=:title, description=:description, code_content=:code_content, instructions=:instructions, category_id=:category_id";
+public function create() {
+    $query = "INSERT INTO " . $this->table_name . " 
+              SET title=:title, description=:description, code_content=:code_content, instructions=:instructions, category_id=:category_id";
+
     $stmt = $this->conn->prepare($query);
 
-    //limpiar datos 
-    $this->title=htmlspecialchars(strip_tags($this->title));
-    $this->description=htmlspecialchars(strip_tags($this->description));
-    $this->code_content=htmlspecialchars(strip_tags($this->code_content));
-    $this->instructions=htmlspecialchars(strip_tags($this->instructions));
-    $this->category_id=htmlspecialchars(strip_tags($this->category_id));
+    // Sanitizamos SOLO el título y descripción para evitar HTML malicioso
+    $this->title = htmlspecialchars(strip_tags($this->title));
+    $this->description = htmlspecialchars(strip_tags($this->description));
+    
+    // El código de terminal y las instrucciones se quedan PUROS para que no se alteren los símbolos
+    $this->code_content = $this->code_content; 
+    $this->instructions = $this->instructions;
+    $this->category_id = intval($this->category_id);
 
-    //enlazar parametros 
     $stmt->bindParam(":title", $this->title);
     $stmt->bindParam(":description", $this->description);
     $stmt->bindParam(":code_content", $this->code_content);
     $stmt->bindParam(":instructions", $this->instructions);
     $stmt->bindParam(":category_id", $this->category_id);
 
-    if($stmt->execute()){
+    if($stmt->execute()) {
         return true;
     }
     return false;

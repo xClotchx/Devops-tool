@@ -20,14 +20,32 @@
                     <input type="text" id="title" name="title" placeholder="Ej: Backup MariaDB" required>
                 </div>
                 <div class="form-group">
-                    <label for="category_id">Categoría:</label>
-                    <select class="selects" id="category_id" name="category_id" required>
-                        <option value="1">Configuracion de Entorno</option>
-                        <option value="2">Seguridad y Pentesting</option>
-                        <option value="3">Respaldo y Base de Datos</option>
-                        <option value="4">Automatización / Bash</option>
-                    </select>
-                </div>
+    <label for="category_id">Categoría / Lenguaje / Herramienta</label>
+    <select name="category_id" id="category_id" required>
+        <optgroup label="DevOps & Sistemas">
+            <option value="1">Configuración de Entorno</option>
+            <option value="2">Seguridad y Pentesting</option>
+            <option value="3">Respaldos y Bases de Datos</option>
+            <option value="4">Automatización / Bash</option>
+            <option value="12">Contenedores - Docker</option>
+        </optgroup>
+        
+        <optgroup label="Lenguajes de Programación">
+            <option value="5">Desarrollo - PHP</option>
+            <option value="6">Desarrollo - Python</option>
+            <option value="7">Desarrollo - JavaScript / Node.js</option>
+            <option value="10">Desarrollo - Java</option>
+            <option value="11">Desarrollo - C++</option>
+            <option value="8">Frontend - HTML / CSS</option>
+            <option value="9">Consultas SQL / MariaDB</option>
+        </optgroup>
+
+        <optgroup label="IDEs & Entornos Mac">
+            <option value="13">IDE - Eclipse</option>
+            <option value="14">IDE - Xcode</option>
+        </optgroup>
+    </select>
+</div>
                 <div class="form-group">
                     <label for="description">Para que sirve?</label>
                     <textarea id="description" name="description" placeholder="Breve descripción del script" required></textarea>
@@ -43,5 +61,6 @@
                 <button type="submit" class="btn-primary">Guardar Script en el Repositorio</button>
             </form>
     </div>
+    <script src="/assets/js/main.js"></script>
 </body>
 </html>

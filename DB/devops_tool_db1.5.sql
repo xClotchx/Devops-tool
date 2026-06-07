@@ -29,7 +29,7 @@ CREATE TABLE `categories` (
   `created_at` timestamp NULL DEFAULT current_timestamp(),
   PRIMARY KEY (`id`),
   UNIQUE KEY `name` (`name`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -43,7 +43,17 @@ INSERT INTO `categories` VALUES
 (1,'Configuracion de Entorno','2026-06-07 07:10:43'),
 (2,'Seguridad y Pentesting','2026-06-07 07:10:43'),
 (3,'Respaldos y Bases de Datos','2026-06-07 07:10:43'),
-(4,'Automatizacion / Bash','2026-06-07 07:10:43');
+(4,'Automatizacion / Bash','2026-06-07 07:10:43'),
+(5,'Desarrollo - PHP','2026-06-07 10:01:31'),
+(6,'Desarrollo - Python','2026-06-07 10:01:31'),
+(7,'Desarrollo - JavaScript / Node.js','2026-06-07 10:01:31'),
+(8,'Frontend - HTML / CSS','2026-06-07 10:01:31'),
+(9,'Consultas SQL / MariaDB','2026-06-07 10:01:31'),
+(10,'Desarrollo - Java','2026-06-07 10:01:39'),
+(11,'Desarrollo - C++','2026-06-07 10:01:39'),
+(12,'Contenedores - Docker','2026-06-07 10:01:39'),
+(13,'IDE - Eclipse','2026-06-07 10:01:39'),
+(14,'IDE - Xcode','2026-06-07 10:01:39');
 /*!40000 ALTER TABLE `categories` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -68,7 +78,7 @@ CREATE TABLE `scripts` (
   PRIMARY KEY (`id`),
   KEY `category_id` (`category_id`),
   CONSTRAINT `1` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -80,7 +90,8 @@ LOCK TABLES `scripts` WRITE;
 /*!40000 ALTER TABLE `scripts` DISABLE KEYS */;
 INSERT INTO `scripts` VALUES
 (1,'Imprimir en java ','este escrip imprime en java eclipse','System.Out.Println(&quot;Hola mundo&quot;);','pegar tal cual',4,'2026-06-07 09:09:20','2026-06-07 09:09:20'),
-(2,'ver tablas ','muestra toda las tablas de una base de datos ','show tables;','tal cual ',3,'2026-06-07 09:16:26','2026-06-07 09:16:26');
+(2,'ver tablas ','muestra toda las tablas de una base de datos ','show tables;','tal cual ',3,'2026-06-07 09:16:26','2026-06-07 09:16:26'),
+(3,'Imprimir','para imprimir con salto de linea en java eclipse','System.Out.Println(\"Hola Mundo\");','',3,'2026-06-07 09:54:03','2026-06-07 09:54:03');
 /*!40000 ALTER TABLE `scripts` ENABLE KEYS */;
 UNLOCK TABLES;
 COMMIT;
@@ -95,4 +106,4 @@ SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */;
 
--- Dump completed on 2026-06-07  4:30:57
+-- Dump completed on 2026-06-07  5:06:06
