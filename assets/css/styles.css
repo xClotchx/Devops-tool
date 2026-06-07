@@ -1,0 +1,176 @@
+:root{
+    --bg:#0d0e11; /*Fondo general*/
+    --card-bg:#16181d;/*Fondo de tarjetas y contenedores*/
+    --input-bg:#1f232b;/*fondo de inputs y textareas*/
+    --text-main:#f0f3f6;/*texto principal*/
+    --text-muted:#8b949e;/*texto secundario*/
+    --accent:#00ff66;/*verde de la terminal*/
+    --border:#30363d;/*bordes*/
+    --terminal-bg:#000000;/*Fondo de la terminal*/
+}
+
+*{
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body{
+background-color: var(--bg);
+color: var(--text-main);
+font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+line-height: 1.6;
+padding: 40px 20px;
+}
+
+.container{
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.main-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+    margin-bottom: 35px;
+}
+
+.main-header h1{
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.main-header p{
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-top: 4px;
+}
+/* BOTONES */
+
+.btn-primary{
+    background-color: var(--accent);
+    color: #000000 !important;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius:6px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-primary:hover{
+    background-color: #00dd55;
+    transform: translateY(-1px);
+}
+
+.btn-primary:active{
+    background-color: #00bb44;
+    transform: translateY(0);
+}
+
+.btn-secondary{
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+    
+}
+.btn-secondarty:hover{
+    color: var(--accent);
+}
+
+/* formularios*/
+.script-form{
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 30px;
+}
+.form-group{
+    margin-bottom: 22px;
+}
+
+.form-group label{
+    display: block;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.form-group input[type="text"],
+.form-group textarea{
+    width: 100%;
+    padding: 10px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: border-color 0.2s ease;
+}
+.form-group select{
+    width:50%;
+    height: 25px;
+    background-color: rgb(255, 255, 255);
+    font-size: 0.95rem;
+    color: black;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus{
+    outline: none;
+    border-color: var(--accent);
+}
+
+/* area espesifica para escribir el codigo */
+
+.code-area{
+    font-family: 'fira code', 'SF Mono', Monaco, Consolas, monospace !important;
+    height: 220px;
+    resize: vertical;
+    background-color: #0a0c10 !important;
+    border-left: 3px soild var(--accent) !important;
+}
+
+button{
+    background-color: var(--accent);
+    color: #000000 !important;
+    padding:12px 20px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover{
+    opacity: 0.8;
+    transform: scale(1.02);
+}
+.btn-secondary{
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+/* estilos para las cards en el index */
+.script-card{
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+}
+.terminal-box{
+    background:black;
+    padding:15px;
+    border-radius:5px;
+    overflow-x:auto;
+    color:#00ff41;
+}
